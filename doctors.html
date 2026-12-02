@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel dos doctors</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Reset e Estilos Globais --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f6f9; /* Cor de fundo da área de conteúdo */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative; /* Necessário para o overlay mobile */
+        }
+
+        /* --- Sidebar (Réplica Fiel) --- */
+        .sidebar {
+            width: 250px;
+            background-color: #064137; /* Cor escura original */
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease; /* Transição suave para mobile */
+            z-index: 1001;
+            flex-shrink: 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            background-color: #ffffff; /* Fundo branco do logo */
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #2b485e;
+            font-size: 24px;
+        }
+
+        .logo-img {
+            height: 25px;
+            margin: 0 5px;
+        }
+
+        .logo-subtext {
+            font-size: 8px;
+            letter-spacing: 1px;
+            color: #333;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* Painel do Usuário */
+        .user-panel {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #4b545c;
+            margin-bottom: 5px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: #fff;
+            color: #343a40;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .user-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Menu de Navegação */
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            color: #064137;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .nav-item i:first-child {
+            width: 30px;
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            background-color: #007bff; /* Azul de destaque */
+        }
+
+        .nav-item.active a {
+            color: #fff;
+        }
+
+        .nav-item:not(.active):hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .arrow {
+            margin-left: auto;
+            font-size: 10px;
+        }
+
+        /* --- Conteúdo Principal --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .navbar-top {
+            background: #fff;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #666;
+            margin-right: 15px;
+        }
+
+        /* Área do Dashboard */
+        .content-area {
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-right: 15px;
+        }
+
+        .breadcrumb {
+            list-style: none;
+            display: flex;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .breadcrumb a {
+            color: #064137;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .breadcrumb span {
+            margin-right: 8px;
+        }
+
+        
+/* ================================
+   ITEM: AGENDAR CONSULTA
+================================ */
+
+.nav-item {
+    list-style: none;
+    margin: 6px 0;
+}
+
+.nav-item > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 16px;
+    text-decoration: none;
+    color: #173226;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+/* Ícone principal */
+.nav-item > a > i:first-child {
+    width: 20px;
+    text-align: center;
+    color: #146b47;
+    font-size: 16px;
+}
+
+/* Texto */
+.nav-item > a span {
+    flex: 1;
+}
+
+/* Seta */
+.nav-item .arrow {
+    margin-left: auto;
+    font-size: 13px;
+    color: #7a8b82;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Hover */
+.nav-item > a:hover {
+    background: #e6f3ec;
+    color: #0d4a31;
+}
+
+.nav-item > a:hover > i:first-child {
+    color: #0d4a31;
+}
+
+.nav-item > a:hover .arrow {
+    color: #146b47;
+    transform: translateX(4px);
+}
+
+/* Quando estiver ativo */
+.nav-item > a.active {
+    background: #146b47;
+    color: #ffffff;
+}
+
+.nav-item > a.active > i:first-child,
+.nav-item > a.active .arrow {
+    color: #ffffff;
+}
+
+/* Botão de agendamento com maior destaque */
+.nav-item.schedule > a {
+    margin-top: 10px;
+    background: #146b47;
+    color: #ffffff;
+    justify-content: flex-start;
+    box-shadow: 0 8px 20px rgba(20, 107, 71, 0.18);
+}
+
+.nav-item.schedule > a:hover {
+    background: #0d4a31;
+    transform: translateY(-1px);
+}
+
+.nav-item.schedule > a > i:first-child,
+.nav-item.schedule > a .arrow {
+    color: #ffffff;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .nav-item > a {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .nav-item.schedule > a {
+        margin-top: 14px;
+    }
+}
+
+
+        /* Grid de Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            color: #064137;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .data-row:last-child { border-bottom: none; }
+
+        .data-link {
+            color: #064137;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-group .btn {
+            padding: 3px 10px;
+            font-size: 12px;
+            border: 1px solid #ced4da;
+            background: #fff;
+            color: #444;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        /* --- Timeline (Recent Actions) --- */
+        .timeline-container {
+            padding-left: 20px;
+            border-left: 2px solid #e9ecef;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: "\f055";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: -33px;
+            top: 0;
+            background: #fff;
+            color: #28a745;
+            font-size: 20px;
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: #064137;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            border: 1px solid #eee;
+            padding: 12px;
+            background: #fff;
+            font-size: 13px;
+        }
+
+        /* --- Responsividade (Hambúrguer) --- */
+        .overlay {
+            display: none; /* Escondido por padrão */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        /* CORREÇÃO AQUI: Regras para quando o overlay estiver ativo */
+        .overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                /* CORREÇÃO AQUI: Esconde a sidebar movendo-a para a esquerda */
+                transform: translateX(-100%); 
+            }
+
+            /* CORREÇÃO AQUI: Regra para mostrar a sidebar quando ativa */
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        
+        <div class="user-panel">
+            <!-- Nota: Mantive a tag img como você deixou, mas idealmente use classes CSS para tamanho -->
+            <img src="perfil.jpg" alt="img" style="width: 200px; max-width: 200px; display: block; margin: 0 auto;">
+        </div>
+
+        <div class="user-panel">
+            
+            <span class="user-name">DR.JOSUE CAMPOS NETO</span>
+        </div>
+
+        <li class="nav-item schedule">
+    <a href="form2.html">
+        <i class="fas fa-calendar-check"></i>
+        <span>Agendar consulta</span>
+        <i class="fas fa-caret-right arrow"></i>
+    </a>
+</li>
+    </aside>
+
+    <main class="main-content">
+        <header class="navbar-top">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <span style="font-size: 18px; font-weight: 400; color: #444;">CLÍNICA GIRASSOL</span>
+            <div style="margin-left: auto;"><i class="fas fa-user-circle" style="font-size: 22px; color: #ccc;"></i></div>
+        </header>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1>INFORMAÇÕES DO DOCTOR</h1>
+                <div class="breadcrumb">
+                   
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Card Musical Works -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">Especialidade</div>
+                        <div class="card-body">
+                            <div class="data-row">
+                                <a href="#" class="data-link">Fisioterapeuta</a>
+                                
+                            </div>
+                            <div class="data-row">
+                                <a href="#" class="data-link">Cardiologista</a>
+                               
+                            </div>
+                            <div class="data-row">
+                                <a href="#" class="data-link">Dentista</a>
+                               
+                            </div>
+                            <div class="data-row">
+                                <a href="#" class="data-link">Oftamologista</a>
+                               
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Publishers -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">Clínica</div>
+                        <div class="card-body">
+                            <div class="data-row">
+                                <a href="#" class="data-link">Girassol</a>
+                            
+                            </div>
+                            <div class="data-row">
+                                <a href="#" class="data-link">Nº da ordem dos médicos-345603ss</a>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Actions -->
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 15px; font-weight: 400; color: #444;">Disponibilidade</h3>
+                    <div class="timeline-container">
+                        <div class="timeline-item">
+                            <span class="timeline-time"><i class="far fa-clock"></i> 2 vezes na semana...</span>
+                            <div class="timeline-content">
+                                <strong style="color: #064137;">ENTRADA | SAÍDA</strong><br>
+                                ENTRADA | Segunda-feira / Quarta-feira 
+                                
+                                HORÁRIO | 09:00
+                               
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time"><i class="far fa-clock"></i> 3 weeks, 6 days ago</span>
+                            <div class="timeline-content">
+                                <strong style="color: #064137;">Consultório | 1º Andar C12</strong><br>
+                                Corredor Da Oftamologia.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        // Abre/Fecha Menu Hambúrguer e Overlay
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        // Fecha ao clicar no fundo escuro (overlay)
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contacto — Sawidi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', 'Segoe UI', sans-serif; }
+
+  :root {
+    --brand: #10d67a;
+    --brand-dark: #0a9a58;
+    --brand-deep: #063d27;
+    --ink: #0b1f16;
+    --muted: #5c6b64;
+    --bg: #ffffff;
+    --bg-soft: #f3fbf7;
+    --border: #e3f3ec;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px clamp(16px, 5vw, 60px);
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo i { color: var(--brand); }
+
+  .menu ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+  }
+
+  .menu a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .menu a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 2px;
+    background: var(--brand);
+    transition: width .25s ease;
+  }
+
+  .menu a:hover { color: var(--brand-dark); }
+  .menu a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 16px rgba(16,214,122,0.35);
+    transition: transform .2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: var(--ink);
+    border-radius: 3px;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  @media (max-width: 760px) {
+    .menu {
+      position: fixed;
+      top: 68px;
+      right: 0;
+      width: 220px;
+      background: #fff;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 0 14px;
+      box-shadow: -6px 10px 24px rgba(6,61,39,0.1);
+      transform: translateX(100%);
+      transition: transform .3s ease;
+      z-index: 55;
+    }
+    .menu.open { transform: translateX(0); }
+    .menu ul { flex-direction: column; gap: 0; padding: 10px 0; }
+    .menu ul li { border-bottom: 1px solid var(--border); }
+    .menu ul li:last-child { border-bottom: none; }
+    .menu a { display: block; padding: 14px 22px; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    text-align: center;
+    padding: clamp(50px, 8vw, 90px) clamp(20px, 6vw, 60px) clamp(30px, 5vw, 50px);
+    background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16,214,122,0.12);
+    color: var(--brand-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 26px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.1rem;
+    color: #fff;
+    box-shadow: 0 14px 30px rgba(16,214,122,0.35);
+  }
+
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.4vw, 2.7rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero h1 span { color: var(--brand-dark); }
+
+  .hero p {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ---------- CONTACT SECTION ---------- */
+  .contact-wrap {
+    padding: clamp(20px, 5vw, 40px) clamp(20px, 6vw, 60px) clamp(60px, 8vw, 100px);
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Info cards */
+  .contact-info {
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .info-card {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .info-card i {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .info-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .info-card p, .info-card a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .social-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .social-row a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-dark);
+    font-size: 1.05rem;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+
+  .social-row a:hover {
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  /* Form */
+  .contact-form {
+    flex: 1.4;
+    min-width: 300px;
+    max-width: 560px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(26px, 4vw, 40px);
+    box-shadow: 0 16px 40px rgba(6,61,39,0.06);
+  }
+
+  .contact-form h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .contact-form > p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-family: inherit;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(16,214,122,0.15);
+  }
+
+  .row-2 {
+    display: flex;
+    gap: 16px;
+  }
+
+  .row-2 .field { flex: 1; }
+
+  @media (max-width: 520px) {
+    .row-2 { flex-direction: column; gap: 0; }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    color: #fff;
+    padding: 13px 28px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(16,214,122,0.3);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 26px rgba(16,214,122,0.45); }
+  .btn-primary:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 3px; }
+
+  .form-note {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: none;
+  }
+
+  .form-note.show { display: block; color: var(--brand-dark); font-weight: 600; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--brand-deep);
+    color: #fff;
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.9rem;
+  }
+
+  footer .foot-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  footer small { color: rgba(255,255,255,0.65); }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="logo"><i class="fas fa-leaf"></i> SAWIDI +</div>
+
+    <div class="menu" id="menu">
+      <ul>
+        <li><a href="Sawidi.html">Início</a></li>
+        <li><a href="Sobre-Sawidi.html">Sobre</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+
+    <a href="encontrar clinica.html" class="nav-cta">Agendar consulta</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow"><i class="fas fa-headset"></i> Fala connosco</span>
+    <div class="hero-icon"><i class="fas fa-envelope-open-text"></i></div>
+    <h1>Estamos aqui para <span>ajudar</span></h1>
+    <p>Tens alguma dúvida sobre a Sawidi? Envia-nos uma mensagem ou usa um dos contactos abaixo.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-wrap">
+
+    <div class="contact-info">
+      <div class="info-card">
+        <i class="fas fa-phone"></i>
+        <div>
+          <h3>Telefone</h3>
+          <p><a href="tel:+244900000000">+244 900 000 000</a></p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <h3>Email</h3>
+          <p><a href="mailto:contacto@sawidi.com">contacto@sawidi.com</a></p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-location-dot"></i>
+        <div>
+          <h3>Localização</h3>
+          <p>Luanda, Angola</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-clock"></i>
+        <div>
+          <h3>Horário</h3>
+          <p>Segunda a Sexta, 08h–18h</p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <h2>Envia-nos uma mensagem</h2>
+      <p>Responde-te o mais rápido possível.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="O teu nome" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="o.teu@email.com" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="assunto">Assunto</label>
+        <input type="text" id="assunto" name="assunto" placeholder="Sobre o que é a tua mensagem?" />
+      </div>
+
+      <div class="field">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreve a tua mensagem aqui..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+      <div class="form-note" id="formNote">Mensagem enviada! Entraremos em contacto em breve.</div>
+    </form>
+
+  </div>
+
+  <footer>
+    <div class="foot-brand"><i class="fas fa-leaf"></i> SAWIDI +</div>
+    <small>Todos os direitos reservados © 2026</small>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // Form (demo): shows a confirmation note without a backend
+    const form = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formNote.classList.add('show');
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
